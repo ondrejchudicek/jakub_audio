@@ -1,8 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --highlight: #f54d3d;
+  --highlight: #ffffff;
   --dark: #1f0021;
   --mid: #4a0814;
   --secondary: #751006;
+
+  font-family: "Google Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+   font-variation-settings:
+    "GRAD" -50;
 }
+
+.text-heavy{
+  font-variation-settings:
+    "GRAD" 200;
+}
+

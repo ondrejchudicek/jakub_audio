@@ -1,16 +1,11 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type UIEvent,
-} from "react";
+import { useState, type ReactNode, type UIEvent } from "react";
 import { ReactP5Wrapper, type P5CanvasInstance } from "react-p5-wrapper";
 import "./App.css";
 
 interface ViewProps {
   setScrollPosition: (y: number) => void;
   setScrollPositionBot: (y: number) => void;
+  setScrollPositionPercentage: (y: number) => void;
   children?: ReactNode;
 }
 
@@ -49,27 +44,28 @@ interface IntroProps {
 function View({
   setScrollPosition,
   setScrollPositionBot,
+  setScrollPositionPercentage,
   children,
 }: ViewProps) {
-  const [height, setHeight] = useState(0);
-  const ref = useRef(null);
-
-  /*useEffect(() => {
-    setHeight(ref.current.clientHeight);
-  });*/
-
   function handleScroll(event: UIEvent<HTMLDivElement>) {
+    const heightOfHiddenElems = 5981 - 5141.64990234375;
+    
     setScrollPosition(event.currentTarget.scrollTop / window.innerHeight);
     setScrollPositionBot(
-      event.currentTarget.scrollTop / window.innerHeight -
-        height / window.innerHeight +
-        1,
+      (event.currentTarget.scrollHeight -
+        event.currentTarget.scrollTop -
+        heightOfHiddenElems) /
+        window.innerHeight,
+    );
+    setScrollPositionPercentage(
+      event.currentTarget.scrollTop /
+        (event.currentTarget.scrollHeight - heightOfHiddenElems),
     );
   }
 
   return (
     <div
-      className="overflow-y-scroll overflow-x-hidden scrollbar-none w-full h-screen flex flex-col items-center bg-(--dark) "
+      className="overflow-y-scroll overflow-x-hidden scrollbar-none w-full h-screen flex flex-col items-center bg-(--dark)"
       onScroll={handleScroll}
     >
       {children}
@@ -86,16 +82,20 @@ function Column({ children }: ColumnProps) {
 }
 
 function Header({ scroll, children }: HeaderProps) {
-  const opacity = Math.max(0, 1 - scroll);
+  const opacity = Math.max(0, 1 - scroll * 1.5);
 
   return (
     <div
-      className="bg-(--mid) w-full h-screen fixed pointer-events-none top-0 flex justify-center items-center z-10"
+      className={`bg-(--mid) w-full h-screen fixed pointer-events-none top-0 z-10 flex justify-center items-center`}
       style={{ opacity }}
     >
       {children}
     </div>
   );
+}
+
+function Spacer() {
+  return <div className="w-full h-screen pointer-events-none" />;
 }
 
 function Image({ tw = "" }: ImageProps) {
@@ -104,34 +104,41 @@ function Image({ tw = "" }: ImageProps) {
 }
 
 function Video({ link, tw = "" }: VideoProps) {
-  const cn: string = `max-w-150 w-full aspect-16/9 ${tw}`;
-  const l: string = `https://www.youtube.com/embed/${link}`;
-
-  return <iframe className={cn} src={l}></iframe>;
+  return (
+    <iframe
+      className={`max-w-150 w-full aspect-video ${tw}`}
+      src={`https://www.youtube.com/embed/${link}`}
+    ></iframe>
+  );
 }
 
 function FooterText({ children }: FooterTextProps) {
-  return <div className="text-(--highlight) text-4xl h-fit">{children}</div>;
+  return <div className="text-(--highlight) text-2xl h-fit">{children}</div>;
 }
 
 function Footer({ scrollPositionBot, children }: FooterProps) {
-  const opacity = scrollPositionBot;
-
-  console.log(scrollPositionBot);
+  const opacity = Math.max(0, 1 - scrollPositionBot * 2);
 
   return (
     <div
-      className="w-full h-screen p-8 grid grid-cols-2 grid-rows-4 gap-y-8 gap-x-8 items-center bg-(--secondary)"
+      className={`w-full max-w-250 h-[50dvh] flex justify-center bg-(--secondary) `}
       style={{ opacity }}
     >
-      <div className="col-span-2 text-6xl text-(--highlight) text-center">
-        Kontakt
+      <div className="h-full w-[50%] min-w-20 flex flex-col gap-y-4 justify-center">
+        <div className="text-4xl text-(--highlight) text-center pb-2">Kontakt</div>
+        <hr className="border-(--highlight) w-full h-1 pb-2" />
+        <FooterText>Jakub Chudíček</FooterText>
+        <FooterText>jakub.chudicek1@gmail.com</FooterText>
+        <FooterText>+420733403734</FooterText>
+        <FooterText>
+          <a href="https://www.facebook.com/ozvucenizvukjakubchudicek">
+            facebook
+          </a>
+        </FooterText>
+        <FooterText>
+          <a href="https://www.youtube.com/@Jiri327/videos">youtube</a>
+        </FooterText>
       </div>
-      <FooterText>Jakub Chudíček</FooterText>
-      <FooterText>jakub.chudicek@seznam.cz</FooterText>
-      <FooterText>+420605541942</FooterText>
-      <FooterText>facebook</FooterText>
-      <FooterText>insta?</FooterText>
       {children}
     </div>
   );
@@ -142,13 +149,43 @@ function Introduction({ scroll, children }: IntroProps) {
 
   return (
     <div
-      className="bg-(--mid) w-full h-screen fixed pointer-events-none top-0 flex flex-col gap-y-16 justify-center items-center z-10"
+      className={`bg-(--mid) w-full h-screen fixed pointer-events-none top-0 flex flex-col gap-y-16 justify-center items-center z-10 pointer-events-${opacity > 0 ? "auto" : "none"}`}
       style={{ opacity }}
     >
-      <div className="max-w-150 w-full h-80 bg-(--secondary)"></div>
-      <div className="max-w-150 w-full text-center text-4xl text-(--highlight) ">
+      <div className="max-w-150 w-full h-fit overflow-hidden flex">
+        <img
+          src="public/screenshot-2026-10-09_11-27-581.png"
+          alt="Portrait"
+          className="w-full h-auto object-contain block"
+        />
+      </div>
+      <div className="max-w-150 w-full text-justify text-2xl/snug text-(--highlight) flex flex-col gap-y-6">
         {children}
       </div>
+    </div>
+  );
+}
+
+function Scroller({ scrollPosition }: { scrollPosition: number }) {
+  const top =
+    scrollPosition * (window.innerHeight - 80) - (window.innerHeight - 80);
+
+  return (
+    <div
+      className="fixed right-0 z-40 grid grid-col grid-rows-[1fr_5rem] items-center w-10 h-full pointer-events-none"
+      style={{ top }}
+    >
+      <svg className="w-full h-full flex items-center">
+        <rect
+          x="11"
+          y="0"
+          width="1"
+          height="100%"
+          stroke="#ffae00"
+          stroke-width="3"
+        />
+      </svg>
+      <img src="public/jakub_logo_scroll.svg" alt="" className="h-full" />
     </div>
   );
 }
@@ -234,26 +271,40 @@ function sketchCircularWaves(p5: P5CanvasInstance) {
 export default function App() {
   const [scrollPosition, setScrollPosition] = useState(0);
   const [scrollPositionBot, setScrollPositionBot] = useState(0);
+  const [scrollPositionPercentage, setScrollPositionPercentage] = useState(0);
 
   return (
     <View
       setScrollPosition={setScrollPosition}
       setScrollPositionBot={setScrollPositionBot}
+      setScrollPositionPercentage={setScrollPositionPercentage}
     >
+      <Scroller scrollPosition={scrollPositionPercentage} />
       <Introduction scroll={scrollPosition}>
-        Jsem student VUT a zajímám se o zvukařinu. Nabízím ozvučení menších
-        akcí, na které by stačilo mé vlastní vybavení: např. vystoupení kapel v
-        kavárnách a menších sálech, folklórní akce apod. Ideálně v okresech
-        Hodonín a Uherské Hradiště.
+        <p className="text-center">Jsem student VUT a zajímám se o zvukařinu.</p>
+        <p className="text-justify">
+          Nabízím ozvučení menších akcí, na které by stačilo mé vlastní
+          vybavení: např. vystoupení kapel v kavárnách a menších sálech,
+          folklórní akce apod. Ideálně v okresech Hodonín a Uherské Hradiště.
+        </p>
       </Introduction>
       <Header scroll={scrollPosition}>
         <div className="w-175 h-175">
           <ReactP5Wrapper sketch={sketchCircularWaves} />
         </div>
+        <img
+          src="public/jakub_logo3.svg"
+          alt="logo"
+          className="absolute self-center h-100 w-100 -translate-x-15 translate-y-29"
+        />
       </Header>
+
       <Column>
-        <div className="w-full h-screen" />
-        <div className="w-full h-screen" />
+        <Spacer />
+        <Spacer />
+        <div className="w-full h-20 text-center text-(--highlight) text-5xl text text-heavy">
+          Ukázky mých ozvučení
+        </div>
         <Image tw="self-end" />
         <Image tw="self-start" />
         <Image tw="self-end" />
