@@ -18,3 +18,18 @@
     "GRAD" 200;
 }
 
+.arrow-animation{
+  animation: l2 1s ease-in 0s infinite alternate;
+}
+@keyframes l1 {
+  to {
+    transform: scale(1.3);
+    
+  }
+}
+@keyframes l2 {
+  to {
+    transform: translate(0, 20px);
+    
+  }
+}

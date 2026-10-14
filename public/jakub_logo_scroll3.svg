@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 396.256 954.944">
+  <defs>
+    <style>
+      .cls-1{fill:none;stroke:#ff381a;stroke-width:30.986;stroke-linecap:round;stroke-miterlimit:10}
+      .cls-2{fill:none;stroke:#ffe01a;stroke-width:30.986;stroke-linecap:round;stroke-miterlimit:10}
+    </style>
+  </defs>
+  <title>Untitled-2</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g>
+    </g>
+    <path d="M240.716 584.965 C204.507 577.637 169.134 579.298 129.219 591.76 C118.47 595.116 106.054 586.667 106.054 575.406 L106.054 358.539 C106.054 257.145 137.168 109.334 173.818 59.953" class="cls-1"/>
+    <path d="M213.692 50.193 C253.996 85.775 290.202 249.163 290.202 358.539 L290.202 575.47 C290.202 580.702 287.536 585.322 283.604 588.432" class="cls-2"/>
+    <g>
+    </g>
+    <path d="M292.483 865.759 C268.308 889.855 234.958 904.752 198.128 904.752 C124.311 904.752 64.471 844.911 64.471 771.095 C64.471 706.778 109.9 653.071 170.421 640.313" class="cls-1"/>
+    <path d="M221.793 639.526 C284.322 650.698 331.785 705.353 331.785 771.095 C331.785 789.395 328.107 806.836 321.45 822.719" class="cls-2"/>
+  </g>
+</svg>
