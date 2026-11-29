@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://staging.d2bzphrozev61d.amplifyapp.com/sitemap.xml

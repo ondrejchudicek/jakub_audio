@@ -5,6 +5,18 @@
   --dark: #1f0021;
   --mid: #4a0814;
   --secondary: #751006;
+/*
+  --highlight: #ffffff;
+  --dark: #1f0021;
+  --mid: #4a0814;
+  --secondary: #751006;
+*/
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 
   font-family: "Google Sans", sans-serif;
   font-weight: 400;
@@ -32,4 +44,13 @@
     transform: translate(0, 20px);
     
   }
+}
+
+.selectable{
+  -webkit-touch-callout: text;
+  -webkit-user-select: text;
+  -khtml-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
 }
