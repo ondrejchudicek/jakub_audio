@@ -1,4 +1,4 @@
-import { type ReactNode, type UIEvent } from "react";
+import { useState, type ReactNode, type UIEvent } from "react";
 
 const heightOfHiddenElems = 5981 - 5141.64990234375;
 
@@ -60,12 +60,12 @@ export function Header({
       className={`bg-(--mid) w-full h-screen fixed pointer-events-auto top-0 z-10`}
       style={{ opacity: opacity() }}
     >
-      <div className="h-full w-full flex flex-col pt-10 items-center">
+      <div className="h-full w-full flex justify-evenly flex-col pt-10 items-center">
         {children}
       </div>
       <img
         src="/images/screenshot-2026-10-09_11-27-581.jpg"
-        alt="image"
+        alt="Úvodní fotka"
         className="fixed w-full h-full object-cover opacity-20 top-0 left-0"
       />
     </div>
@@ -89,7 +89,7 @@ export function Introduction({
       <div className="max-w-150 w-full h-fit overflow-hidden flex">
         <img
           src="/images/screenshot-2026-10-09_11-27-581.jpg"
-          alt="Portrait"
+          alt="Úvodní fotka"
           className="w-full h-auto object-contain block"
         />
       </div>
@@ -136,12 +136,56 @@ export function VideoCard({
   );
 }
 
+function YouTubeEmbed({ link }: { link: string }) {
+  const [playing, setPlaying] = useState(false);
+
+  const thumbnail = `https://i.ytimg.com/vi/${link}/hqdefault.jpg`;
+
+  if (playing) {
+    return (
+      <iframe
+        className={`max-w-150 w-full aspect-video`}
+        src={`https://www.youtube-nocookie.com/embed/${link}?autoplay=1`}
+        title="Youtube video s ukázkou"
+        allow="encrypted-media; picture-in-picture"
+        allowFullScreen
+      />
+    );
+  }
+
+  return (
+    <div
+      onClick={() => setPlaying(true)}
+      style={{
+        position: "relative",
+        aspectRatio: "16 / 9",
+        cursor: "pointer",
+        backgroundImage: `url(${thumbnail})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+      className="flex justify-center"
+    >
+      <img
+        src="/images/play-button2.svg"
+        alt="Přehrát video"
+        className="w-[25%] h-auto object-contain block"
+      />
+    </div>
+  );
+}
+
 export function Video({ link, tw = "" }: { link: string; tw?: string }) {
   return (
-    <iframe
-      className={`max-w-150 w-full aspect-video rounded-lg ${tw}`}
-      src={`https://www.youtube.com/embed/${link}`}
-    ></iframe>
+    <div
+      className={`max-w-150 w-full aspect-video rounded-lg overflow-hidden ${tw}`}
+      /*src={`https://www.youtube.com/embed/${link}`}
+      title="Youtube video s ukázkou"
+      loading="lazy"
+      allowFullScreen*/
+    >
+      <YouTubeEmbed link={link} />
+    </div>
   );
 }
 
@@ -231,12 +275,12 @@ export function Scroller({
             width="1"
             height="100%"
             stroke="#ffae00"
-            strokeWidth="3"
+            strokeWidth="2"
           />
         </svg>
         <img
           src="/images/jakub_logo_scroll3.svg"
-          alt=""
+          alt="Logo Zvikař Jakub Chudíček"
           className="h-full"
           draggable="false"
         />

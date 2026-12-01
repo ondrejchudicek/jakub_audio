@@ -98,13 +98,12 @@ export default function App() {
           Ozvučení Jakub&nbsp;Chudíček
         </div>
         <div className="w-150 h-150">
-          <div className="w-150 h-150 absolute">
+          <div className="w-150 h-150 absolute -translate-y-20">
             <ReactP5Wrapper sketch={sketchCircularWaves} />
           </div>
-          <div className="h-120 w-120 absolute -translate-x-1 translate-y-48">
+          <div className="h-120 w-120 absolute -translate-x-1 translate-y-27">
             <img src="/images/jakub_logo4.svg" alt="logo" />
           </div>
-          <div className="h-20"></div>
         </div>
       </Header>
 

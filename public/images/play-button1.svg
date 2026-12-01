@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200">
+  <defs>
+    <style>
+      .cls-1{fill:#ffffff;stroke:#751006;stroke-width:10;stroke-miterlimit:10}
+    </style>
+  </defs>
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <path d="M63.034 46.614 L147.78 86.966 C156.864 91.291 157.109 104.132 148.197 108.801 L63.451 153.194 C55.323 157.452 45.58 151.556 45.58 142.381 L45.58 57.635 C45.58 48.663 54.934 42.757 63.034 46.614 Z" class="cls-1"/>
+  </g>
+</svg>
