@@ -82,7 +82,7 @@ export default function App() {
       />
 
       <Introduction scroll={scrollPosition}>
-        <p className="text-center">
+        <p className="text-center text-3xl">
           Jsem student VUT a&nbsp;zajímám se o&nbsp;zvukařinu.
         </p>
         <p className="text-justify">

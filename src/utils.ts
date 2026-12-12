@@ -10,7 +10,6 @@ export function sketchCircularWaves(p5: P5CanvasInstance) {
   const amplitude = 2;
   const STEP_SIZE = 15;
   const radiusOffset = 40;
-  //const isLowPerf = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1080;
 
   p5.setup = () => {
     p5.createCanvas(width, height);
@@ -29,52 +28,25 @@ export function sketchCircularWaves(p5: P5CanvasInstance) {
     p5.strokeWeight(ringStrokeWeight);
     p5.noFill();
 
-    /*const offsets = [];
-
-    if (isLowPerf) {
-      for (
-        let theta = -STEP_SIZE;
-        theta <= 360 + STEP_SIZE;
-        theta += STEP_SIZE
-      ) {
-        const offset =
-          sin(theta + sizeOfRings / 10, 5, amplitude, 50) +
-          sin(-theta + sizeOfRings / 10, 9, amplitude * 0.7, 70) +
-          sin(theta + sizeOfRings / 10, 13, amplitude * 0.5, 90);
-        offsets.push(offset);
-      }
-    }*/
-
     for (let r = 1; r <= numberOfRIngs; r++) {
       p5.stroke(5 + r * 4, 90, 60);
       p5.beginShape();
       let offset = 0;
-      //let lowPerfIndex = 0;
+
       for (
         let theta = -STEP_SIZE;
         theta <= 360 + STEP_SIZE;
         theta += STEP_SIZE
       ) {
-        /*if (isLowPerf) {
-          offset = offsets[lowPerfIndex++];
-          p5.curveVertex(
-            width / 2 +
-              p5.cos(theta) * (r * sizeOfRings + offset * r + radiusOffset),
-            height / 2 +
-              p5.sin(theta) * (r * sizeOfRings + offset * r + radiusOffset),
-          );
-        } else*/ {
-          offset =
-            sin(theta + (r * sizeOfRings) / 10, 5, amplitude * r, 50) +
-            sin(-theta + (r * sizeOfRings) / 10, 9, amplitude * r * 0.7, 70) +
-            sin(theta + (r * sizeOfRings) / 10, 13, amplitude * r * 0.5, 90);
-          p5.curveVertex(
-            width / 2 +
-              p5.cos(theta) * (r * sizeOfRings + offset + radiusOffset),
-            height / 2 +
-              p5.sin(theta) * (r * sizeOfRings + offset + radiusOffset),
-          );
-        }
+        offset =
+          sin(theta + (r * sizeOfRings) / 10, 5, amplitude * r, 50) +
+          sin(-theta + (r * sizeOfRings) / 10, 9, amplitude * r * 0.7, 70) +
+          sin(theta + (r * sizeOfRings) / 10, 13, amplitude * r * 0.5, 90);
+        p5.curveVertex(
+          width / 2 + p5.cos(theta) * (r * sizeOfRings + offset + radiusOffset),
+          height / 2 +
+            p5.sin(theta) * (r * sizeOfRings + offset + radiusOffset),
+        );
       }
       p5.endShape();
     }
