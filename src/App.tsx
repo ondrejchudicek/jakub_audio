@@ -11,7 +11,8 @@ import {
   Position,
   Scroller,
   Spacer,
-  VideoCard,
+  VideoCardLeft,
+  VideoCardRight,
   View,
 } from "./components";
 
@@ -82,10 +83,10 @@ export default function App() {
       />
 
       <Introduction scroll={scrollPosition}>
-        <p className="text-center text-3xl">
-          Jsem student VUT a&nbsp;zajímám se o&nbsp;zvukařinu.
+        <p className="text-center text-5xl">
+          Jsem student VUT zajímající se o&nbsp;zvukařinu.
         </p>
-        <p className="text-justify">
+        <p className="text-justify text-xl">
           Nabízím zvučení menších akcí, na které by stačilo mé vlastní audio
           vybavení: např. vystoupení kapel v&nbsp;kavárnách a&nbsp;menších
           sálech, folklórní akce apod. Ideálně v&nbsp;okresech Hodonín
@@ -94,7 +95,7 @@ export default function App() {
       </Introduction>
 
       <Header scroll={scrollPosition}>
-        <div className="text-white font-bold text-center w-[80%] h-fit text-4xl">
+        <div className="text-(--highlight) font-bold text-center w-[80%] h-fit text-5xl">
           Ozvučení Jakub&nbsp;Chudíček
         </div>
         <div className="w-150 h-150">
@@ -112,13 +113,41 @@ export default function App() {
           <Spacer />
           <Spacer />
           <ColumnTitle />
-          <VideoCard link="oeyay49SbQU" position={Position.right}></VideoCard>
-          <VideoCard link="6ccZKy8qxYc" position={Position.left}></VideoCard>
-          <VideoCard link="ycHOE6UXHCo" position={Position.right}></VideoCard>
-          <VideoCard link="nzBSAknzmUM" position={Position.left}></VideoCard>
-          <VideoCard link="z1I-kh1ikDU" position={Position.right}></VideoCard>
-          <VideoCard link="s7ZdJ6cOyf8" position={Position.left}></VideoCard>
-          <VideoCard link="P0epy9k6zuY" position={Position.right}></VideoCard>
+          <VideoCardLeft
+            link="oeyay49SbQU"
+            title="title"
+            description="description"
+          ></VideoCardLeft>
+          <VideoCardRight
+            link="6ccZKy8qxYc"
+            title="title"
+            description="description"
+          ></VideoCardRight>
+          <VideoCardLeft
+            link="ycHOE6UXHCo"
+            title="title"
+            description="description"
+          ></VideoCardLeft>
+          <VideoCardRight
+            link="nzBSAknzmUM"
+            title="title"
+            description="description"
+          ></VideoCardRight>
+          <VideoCardLeft
+            link="z1I-kh1ikDU"
+            title="title"
+            description="description"
+          ></VideoCardLeft>
+          <VideoCardRight
+            link="s7ZdJ6cOyf8"
+            title="title"
+            description="description"
+          ></VideoCardRight>
+          <VideoCardLeft
+            link="P0epy9k6zuY"
+            title="title"
+            description="description"
+          ></VideoCardLeft>
           <Footer />
         </div>
       </Column>

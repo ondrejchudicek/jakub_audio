@@ -1,4 +1,5 @@
 import { useState, type ReactNode, type UIEvent } from "react";
+import CopyText from "./CopyText";
 
 const heightOfHiddenElems = 5981 - 5141.64990234375;
 
@@ -64,9 +65,9 @@ export function Header({
         {children}
       </div>
       <img
-        src="/images/screenshot-2026-10-09_11-27-581.jpg"
+        src="/images/header-image-1.jpg"
         alt="Úvodní fotka"
-        className="fixed w-full h-full object-cover opacity-20 top-0 left-0"
+        className="fixed w-full h-full object-cover opacity-30 top-0 left-0"
       />
     </div>
   );
@@ -84,16 +85,16 @@ export function Introduction({
   return (
     <div
       className={`bg-(--mid) w-full h-screen fixed p-4 pointer-events-none top-0 flex flex-col gap-y-16 justify-center items-center z-10`}
-      style={{ opacity }}
+      style={{
+        opacity,
+      }}
     >
-      <div className="max-w-150 w-full h-fit overflow-hidden flex">
-        <img
-          src="/images/screenshot-2026-10-09_11-27-581.jpg"
-          alt="Úvodní fotka"
-          className="w-full h-auto object-contain block"
-        />
-      </div>
-      <div className="max-w-150 w-full text-justify text-2xl/snug text-(--highlight) flex flex-col gap-y-6">
+      <img
+        src="/images/header-image-1.jpg"
+        alt="Úvodní fotka"
+        className="fixed w-full h-full object-cover opacity-20 top-0 left-0"
+      />
+      <div className="max-w-150 w-full text-justify text-2xl/snug text-(--highlight) flex flex-col gap-y-20">
         {children}
       </div>
     </div>
@@ -119,19 +120,42 @@ export const Position = {
   center: "center",
 };
 
-export function VideoCard({
+export function VideoCardLeft({
   link,
-  position,
+  title,
+  description,
 }: {
   link: string;
-  position: string;
+  title: string;
+  description: string;
 }) {
   return (
-    <div className="w-full h-fit p-4 bg-(--mid) flex flex-col">
-      <Video
-        link={link}
-        tw={`${position === Position.left ? "self-start" : ""} ${position === Position.right ? "self-end" : ""} ${position === Position.center ? "self-center" : ""} `}
-      />
+    <div className="w-full h-fit p-4 grid grid-cols-[2fr_1fr] gap-x-10">
+      <Video link={link} />
+      <div className="text-(--highlight) w-full flex flex-col text-left gap-y-10">
+        <p className="text-4xl text-center">{title}</p>
+        <p className="text-2xl">{description}</p>
+      </div>
+    </div>
+  );
+}
+
+export function VideoCardRight({
+  link,
+  title,
+  description,
+}: {
+  link: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="w-full h-fit p-4 grid grid-cols-[1fr_2fr] gap-x-10">
+      <div className="text-(--highlight) w-full flex flex-col text-right gap-y-10">
+        <p className="text-4xl text-center">{title}</p>
+        <p className="text-2xl">{description}</p>
+      </div>
+      <Video link={link} />
     </div>
   );
 }
@@ -178,7 +202,7 @@ function YouTubeEmbed({ link }: { link: string }) {
 export function Video({ link, tw = "" }: { link: string; tw?: string }) {
   return (
     <div
-      className={`max-w-150 w-full aspect-video rounded-lg overflow-hidden ${tw}`}
+      className={`w-full aspect-video rounded-lg overflow-hidden ${tw}`}
       /*src={`https://www.youtube.com/embed/${link}`}
       title="Youtube video s ukázkou"
       loading="lazy"
@@ -193,7 +217,7 @@ export function ColumnTitle() {
   return (
     <div className="w-full h-28 flex justify-center items-end">
       <div
-        className={`w-[80%] h-fit pb-8 text-5xl text text-center text-heavy text-(--highlight)`}
+        className={`w-[80%] h-fit pb-8 text-5xl text text-center text-bold text-(--highlight)`}
         style={{ fontSize: `3rem` }}
       >
         Naše realizace
@@ -216,16 +240,22 @@ export function Footer({ children }: { children?: ReactNode }) {
   return (
     <div
       style={{ opacity }}
-      className={`w-full max-w-250 h-150 flex justify-center bg-(--secondary) rounded-t-lg `}
+      className={`w-full max-w-250 h-dvh flex justify-center bg-(--dark) rounded-t-lg `}
     >
       <div className="h-full w-[80%] max-w-150 flex flex-col gap-y-4 justify-center">
-        <div className="text-4xl text-(--highlight) text-center pb-2 selectable">
-          Kontakt
+        <div className="w-fit h-fit text-5xl bg-(--secondary) text-(--highlight) text-center p-4 pl-6 pr-6 ml-auto mr-auto rounded-lg selectable">
+          Kontaktujte mě
         </div>
-        <hr className="border-(--highlight) w-full h-1 pb-2" />
-        <FooterText>Jakub Chudíček</FooterText>
-        <FooterText>jakub.chudicek1@gmail.com</FooterText>
-        <FooterText>+420733403734</FooterText>
+        <hr className="border-(--highlight) w-full h-1 pb-10 mt-10" />
+        <FooterText>
+          <CopyText text="Jakub Chudíček" />
+        </FooterText>
+        <FooterText>
+          <CopyText text="jakub.chudicek1@gmail.com" />
+        </FooterText>
+        <FooterText>
+          <CopyText text="+420733403734" />
+        </FooterText>
         <FooterText>
           <a href="https://www.facebook.com/ozvucenizvukjakubchudicek">
             Facebook
@@ -280,7 +310,7 @@ export function Scroller({
         </svg>
         <img
           src="/images/jakub_logo_scroll3.svg"
-          alt="Logo Zvikař Jakub Chudíček"
+          alt="Logo Zvukař Jakub Chudíček"
           className="h-full"
           draggable="false"
         />
