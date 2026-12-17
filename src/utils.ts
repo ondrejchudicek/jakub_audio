@@ -7,9 +7,12 @@ export function sketchCircularWaves(p5: P5CanvasInstance) {
   const sizeOfRings = 40;
   const numberOfRIngs = 4;
   const ringStrokeWeight = 7;
-  const amplitude = 2;
+  const defaultAmplitude = 2;
   const STEP_SIZE = 15;
   const radiusOffset = 40;
+  let mouseMovementBuffer = 0;
+  let millisMovementOffset = 0;
+  const mouseMovementInfluence = 0.003;
 
   p5.setup = () => {
     p5.createCanvas(width, height);
@@ -18,7 +21,10 @@ export function sketchCircularWaves(p5: P5CanvasInstance) {
   };
 
   function sin(y: number, freq: number, amp: number, speed: number): number {
-    return p5.sin(y * freq + p5.millis() * speed * 0.003) * amp;
+    return (
+      p5.sin(y * freq + (p5.millis() + millisMovementOffset) * speed * 0.003) *
+      amp
+    );
   }
 
   p5.draw = () => {
@@ -28,10 +34,32 @@ export function sketchCircularWaves(p5: P5CanvasInstance) {
     p5.strokeWeight(ringStrokeWeight);
     p5.noFill();
 
+    p5.mouseClicked = () => {
+      mouseMovementBuffer += 1.5 / mouseMovementInfluence;
+    };
+
+    const decay = 5 ** (-p5.deltaTime / 1000);
+
+    mouseMovementBuffer =
+      Math.min(
+        3 / mouseMovementInfluence,
+        Math.max(
+          0,
+          mouseMovementBuffer +
+            Math.sqrt(
+              (p5.mouseX - p5.pmouseX) ** 2 + (p5.mouseY - p5.pmouseY) ** 2,
+            ),
+        ),
+      ) * decay;
+
+    const amplitude =
+      defaultAmplitude * (1 + mouseMovementBuffer * mouseMovementInfluence);
+    millisMovementOffset += mouseMovementBuffer / 10;
+
     for (let r = 1; r <= numberOfRIngs; r++) {
       p5.stroke(5 + r * 4, 90, 60);
       p5.beginShape();
-      let offset = 0;
+      let offset;
 
       for (
         let theta = -STEP_SIZE;
@@ -53,13 +81,13 @@ export function sketchCircularWaves(p5: P5CanvasInstance) {
   };
 }
 
-export const useMousePosition = () => {
+export function useMousePosition() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
-    const updateMousePosition = (ev: MouseEvent) => {
+    function updateMousePosition(ev: MouseEvent) {
       setMousePosition({ x: ev.clientX, y: ev.clientY });
-    };
+    }
 
     window.addEventListener("mousemove", updateMousePosition);
 
@@ -69,7 +97,7 @@ export const useMousePosition = () => {
   }, []);
 
   return mousePosition;
-};
+}
 
 export function linearStretch(
   x: number,

@@ -1,5 +1,6 @@
 import { useState, type ReactNode, type UIEvent } from "react";
 import CopyText from "./CopyText";
+import { useIsMobileContext } from "./Contexts";
 
 const heightOfHiddenElems = 5981 - 5141.64990234375;
 
@@ -94,7 +95,8 @@ export function Introduction({
         alt="Úvodní fotka"
         className="fixed w-full h-full object-cover opacity-20 top-0 left-0"
       />
-      <div className="max-w-150 w-full text-justify text-2xl/snug text-(--highlight) flex flex-col gap-y-20">
+      <div className="w-dvw h-dvh fixed backdrop-blur-sm z-11"></div>
+      <div className="max-w-150 w-full text-justify z-12 text-2xl/snug text-(--highlight) flex flex-col gap-y-20">
         {children}
       </div>
     </div>
@@ -120,7 +122,7 @@ export const Position = {
   center: "center",
 };
 
-export function VideoCardLeft({
+export function VideoCardCenter({
   link,
   title,
   description,
@@ -130,9 +132,34 @@ export function VideoCardLeft({
   description: string;
 }) {
   return (
+    <div className="w-[98%] h-fit flex flex-col gap-y-4 rounded-lg">
+      <Video link={link} />
+      <div className="text-(--highlight) w-full flex flex-col items-center text-left gap-y-10 p-4 pl-10 pr-10 pb-4">
+        <p className="text-4xl text-center">{title}</p>
+        <p className="w-full text-2xl">{description}</p>
+        <div className="w-[50%] h-1 border-b border-white"></div>
+      </div>
+    </div>
+  );
+}
+
+export function VideoCardLeft({
+  link,
+  title,
+  description,
+}: {
+  link: string;
+  title: string;
+  description: string;
+}) {
+  if (useIsMobileContext())
+    return (
+      <VideoCardCenter link={link} title={title} description={description} />
+    );
+  return (
     <div className="w-full h-fit p-4 grid grid-cols-[2fr_1fr] gap-x-10">
       <Video link={link} />
-      <div className="text-(--highlight) w-full flex flex-col text-left gap-y-10">
+      <div className="text-(--highlight) w-full flex flex-col gap-y-10 pt-2">
         <p className="text-4xl text-center">{title}</p>
         <p className="text-2xl">{description}</p>
       </div>
@@ -149,9 +176,13 @@ export function VideoCardRight({
   title: string;
   description: string;
 }) {
+  if (useIsMobileContext())
+    return (
+      <VideoCardCenter link={link} title={title} description={description} />
+    );
   return (
-    <div className="w-full h-fit p-4 grid grid-cols-[1fr_2fr] gap-x-10">
-      <div className="text-(--highlight) w-full flex flex-col text-right gap-y-10">
+    <div className="w-full h-fit p-4 grid grid-cols-[1fr_2fr] gap-x-10 pb-2">
+      <div className="text-(--highlight) w-full flex flex-col gap-y-10">
         <p className="text-4xl text-center">{title}</p>
         <p className="text-2xl">{description}</p>
       </div>
