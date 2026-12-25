@@ -68,7 +68,7 @@ export function Header({
       <img
         src="/images/header-image-1.jpg"
         alt="Úvodní fotka"
-        className="fixed w-full h-full object-cover opacity-30 top-0 left-0 z-10"
+        className="fixed w-full h-full object-cover opacity-30 top-0 left-0"
       />
     </div>
   );
@@ -275,7 +275,7 @@ export function Footer({ children }: { children?: ReactNode }) {
     >
       <div className="h-full w-[80%] max-w-150 flex flex-col gap-y-4 justify-center">
         <div className="w-fit h-fit text-5xl bg-(--secondary) text-(--highlight) text-center p-4 pl-6 pr-6 ml-auto mr-auto rounded-lg selectable">
-          Kontaktujte mě
+          Kontaktujte nás
         </div>
         <hr className="border-(--highlight) w-full h-1 pb-10 mt-10" />
         <FooterText>

@@ -112,10 +112,10 @@ export default function App() {
             Ozvučení Jakub&nbsp;Chudíček
           </div>
           <div className="w-150 h-150">
-            <div className="w-150 h-150 absolute -translate-y-20">
+            <div className="w-150 h-150 absolute -translate-y-20 ">
               <ReactP5Wrapper sketch={sketchCircularWaves} />
             </div>
-            <div className="h-120 w-120 absolute -translate-x-1 translate-y-24">
+            <div className="h-100 w-100 absolute translate-x-11 translate-y-27 z-11">
               <img src="/images/jakub_logo5.svg" alt="logo" />
             </div>
           </div>
@@ -127,38 +127,38 @@ export default function App() {
             <Spacer />
             <ColumnTitle />
             <VideoCardLeft
-              link="oeyay49SbQU"
-              title="title"
+              link="C4Z0xa8XgJ0"
+              title="Eldorádo"
               description="description vbhuaseuiqde gaehi u hgdiouhg aeilrh iough iuaehiouvh aeiruohgoua hoidsa"
             ></VideoCardLeft>
             <VideoCardRight
-              link="6ccZKy8qxYc"
-              title="title"
+              link="2sQUx7_sLtI"
+              title="Gravel on the Graves"
               description="description vbhuaseuiqde gaehi u hgdiouhg aeilrh iough iuaehiouvh aeiruohgoua hoidsa"
             ></VideoCardRight>
             <VideoCardLeft
-              link="ycHOE6UXHCo"
-              title="title"
+              link="n-ez6qBCLfE"
+              title="Mikulášská nadílka"
               description="description vbhuaseuiqde gaehi u hgdiouhg aeilrh iough iuaehiouvh aeiruohgoua hoidsa"
             ></VideoCardLeft>
             <VideoCardRight
-              link="nzBSAknzmUM"
-              title="title"
+              link="-4EeR-ZHGJM"
+              title="Ženský sbor z Lipova"
               description="description vbhuaseuiqde gaehi u hgdiouhg aeilrh iough iuaehiouvh aeiruohgoua hoidsa"
             ></VideoCardRight>
             <VideoCardLeft
-              link="z1I-kh1ikDU"
-              title="title"
+              link="JS-rpm6k_ZM"
+              title="Akademie Lázně Hodonín"
               description="description vbhuaseuiqde gaehi u hgdiouhg aeilrh iough iuaehiouvh aeiruohgoua hoidsa"
             ></VideoCardLeft>
             <VideoCardRight
-              link="s7ZdJ6cOyf8"
-              title="title"
+              link="wyfrZSLuKuA"
+              title="Ženský sbor Háječek"
               description="description vbhuaseuiqde gaehi u hgdiouhg aeilrh iough iuaehiouvh aeiruohgoua hoidsa"
             ></VideoCardRight>
             <VideoCardLeft
-              link="P0epy9k6zuY"
-              title="title"
+              link="2EagxtYKYPc"
+              title="Ženský sbor z Kněžduba"
               description="description vbhuaseuiqde gaehi u hgdiouhg aeilrh iough iuaehiouvh aeiruohgoua hoidsa"
             ></VideoCardLeft>
             <Footer />
