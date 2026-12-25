@@ -108,15 +108,15 @@ export default function App() {
         </Introduction>
 
         <Header scroll={scrollPosition}>
-          <div className="text-(--highlight) font-semibold text-center w-[80%] h-fit text-5xl">
+          <div className="text-(--highlight) font-semibold text-center w-[80%] h-fit text-5xl z-11">
             Ozvučení Jakub&nbsp;Chudíček
           </div>
           <div className="w-150 h-150">
             <div className="w-150 h-150 absolute -translate-y-20">
               <ReactP5Wrapper sketch={sketchCircularWaves} />
             </div>
-            <div className="h-120 w-120 absolute -translate-x-1 translate-y-27">
-              <img src="/images/jakub_logo4.svg" alt="logo" />
+            <div className="h-120 w-120 absolute -translate-x-1 translate-y-24">
+              <img src="/images/jakub_logo5.svg" alt="logo" />
             </div>
           </div>
         </Header>

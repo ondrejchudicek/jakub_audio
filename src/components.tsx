@@ -68,7 +68,7 @@ export function Header({
       <img
         src="/images/header-image-1.jpg"
         alt="Úvodní fotka"
-        className="fixed w-full h-full object-cover opacity-30 top-0 left-0"
+        className="fixed w-full h-full object-cover opacity-30 top-0 left-0 z-10"
       />
     </div>
   );
