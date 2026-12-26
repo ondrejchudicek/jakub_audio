@@ -81,7 +81,7 @@ export default function App() {
       >
         <button
           onClick={() => scrollToPosition(window.innerHeight, true)}
-          className="arrow-animation absolute h-fit w-25 z-40 bottom-5"
+          className="arrow-animation absolute h-fit w-20 z-40 bottom-5"
           style={{
             opacity: scrollButtonOpacity,
             pointerEvents: scrollButtonOpacity > 0 ? "auto" : "none",
@@ -96,9 +96,9 @@ export default function App() {
         />
 
         <Introduction scroll={scrollPosition}>
-          <p className="text-center text-5xl">
+          <h2 className="text-center">
             Jsem student VUT zajímající se o&nbsp;zvukařinu.
-          </p>
+          </h2>
           <p className="text-justify text-xl">
             Nabízím zvučení menších akcí, na které by stačilo mé vlastní audio
             vybavení: např. vystoupení kapel v&nbsp;kavárnách a&nbsp;menších
@@ -108,14 +108,14 @@ export default function App() {
         </Introduction>
 
         <Header scroll={scrollPosition}>
-          <div className="text-(--highlight) font-semibold text-center w-[80%] h-fit text-5xl z-11">
-            Ozvučení Jakub&nbsp;Chudíček
+          <div className="text-(--highlight) text-center w-full max-w-250 h-fit z-11 p-4">
+            <h1>Ozvučení Jakub&nbsp;Chudíček</h1>
           </div>
           <div className="w-150 h-150">
             <div className="w-150 h-150 absolute -translate-y-20 ">
               <ReactP5Wrapper sketch={sketchCircularWaves} />
             </div>
-            <div className="h-100 w-100 absolute translate-x-11 translate-y-27 z-11">
+            <div className="h-100 w-100 absolute translate-x-12 translate-y-27 z-11">
               <img src="/images/jakub_logo5.svg" alt="logo" />
             </div>
           </div>
@@ -125,7 +125,9 @@ export default function App() {
           <div className="w-full max-w-250 h-fit flex flex-col items-center gap-y-10">
             <Spacer />
             <Spacer />
-            <ColumnTitle />
+            <ColumnTitle>
+              <h2>Naše realizace</h2>
+            </ColumnTitle>
             <VideoCardLeft
               link="C4Z0xa8XgJ0"
               title="Eldorádo"

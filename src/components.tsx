@@ -85,7 +85,7 @@ export function Introduction({
 
   return (
     <div
-      className={`bg-(--mid) w-full h-screen fixed p-4 pointer-events-none top-0 flex flex-col gap-y-16 justify-center items-center z-10`}
+      className={`bg-(--mid) w-full h-screen fixed p-8 pointer-events-none top-0 flex flex-col gap-y-16 justify-center items-center z-10`}
       style={{
         opacity,
       }}
@@ -134,10 +134,10 @@ export function VideoCardCenter({
   return (
     <div className="w-[98%] h-fit flex flex-col gap-y-4 rounded-lg">
       <Video link={link} />
-      <div className="text-(--highlight) w-full flex flex-col items-center text-left gap-y-10 p-4 pl-10 pr-10 pb-4">
-        <p className="text-4xl text-center">{title}</p>
-        <p className="w-full text-2xl">{description}</p>
-        <div className="w-[50%] h-1 border-b border-white"></div>
+      <div className="text-(--highlight) w-full flex flex-col items-center text-left gap-y-10 pt-4 pl-6 pr-6">
+        <h3 className="text-center">{title}</h3>
+        <p className="w-full">{description}</p>
+        <div className="w-[50%] h-1 border-b border-white pt-10 mb-10"></div>
       </div>
     </div>
   );
@@ -160,8 +160,8 @@ export function VideoCardLeft({
     <div className="w-full h-fit p-4 grid grid-cols-[2fr_1fr] gap-x-10">
       <Video link={link} />
       <div className="text-(--highlight) w-full flex flex-col gap-y-10 pt-2">
-        <p className="text-4xl text-center">{title}</p>
-        <p className="text-2xl">{description}</p>
+        <h3 className="text-center">{title}</h3>
+        <p>{description}</p>
       </div>
     </div>
   );
@@ -183,8 +183,8 @@ export function VideoCardRight({
   return (
     <div className="w-full h-fit p-4 grid grid-cols-[1fr_2fr] gap-x-10 pb-2">
       <div className="text-(--highlight) w-full flex flex-col gap-y-10">
-        <p className="text-4xl text-center">{title}</p>
-        <p className="text-2xl">{description}</p>
+        <h3 className="text-center">{title}</h3>
+        <p>{description}</p>
       </div>
       <Video link={link} />
     </div>
@@ -244,25 +244,21 @@ export function Video({ link, tw = "" }: { link: string; tw?: string }) {
   );
 }
 
-export function ColumnTitle() {
+export function ColumnTitle({ children }: { children: ReactNode }) {
   return (
     <div className="w-full h-28 flex justify-center items-end">
       <div
         className={`w-[80%] h-fit pb-8 text-5xl text text-center text-bold text-(--highlight)`}
         style={{ fontSize: `3rem` }}
       >
-        Naše realizace
+        {children}
       </div>
     </div>
   );
 }
 
 export function FooterText({ children }: { children?: ReactNode }) {
-  return (
-    <div className="text-(--highlight) text-2xl h-fit selectable">
-      {children}
-    </div>
-  );
+  return <div className="text-(--highlight) h-fit selectable">{children}</div>;
 }
 
 export function Footer({ children }: { children?: ReactNode }) {
@@ -274,8 +270,8 @@ export function Footer({ children }: { children?: ReactNode }) {
       className={`w-full max-w-250 h-dvh flex justify-center bg-(--dark) rounded-t-lg `}
     >
       <div className="h-full w-[80%] max-w-150 flex flex-col gap-y-4 justify-center">
-        <div className="w-fit h-fit text-5xl bg-(--secondary) text-(--highlight) text-center p-4 pl-6 pr-6 ml-auto mr-auto rounded-lg selectable">
-          Kontaktujte nás
+        <div className="w-fit h-fit bg-(--secondary) text-(--highlight) text-center p-4 pl-6 pr-6 ml-auto mr-auto rounded-lg selectable">
+          <h2>Kontaktujte nás</h2>
         </div>
         <hr className="border-(--highlight) w-full h-1 pb-10 mt-10" />
         <FooterText>
@@ -289,12 +285,12 @@ export function Footer({ children }: { children?: ReactNode }) {
         </FooterText>
         <FooterText>
           <a href="https://www.facebook.com/ozvucenizvukjakubchudicek">
-            Facebook
+            <h3>Facebook</h3>
           </a>
         </FooterText>
         <FooterText>
           <a href="https://www.youtube.com/@Zvuka%C5%99JakubChud%C3%AD%C4%8Dek">
-            Youtube
+            <h3>Youtube</h3>
           </a>
         </FooterText>
       </div>
@@ -320,6 +316,7 @@ export function Scroller({
   return (
     <div
       className="fixed right-0 top-0 z-30 w-10 h-full overflow-hidden"
+      id="hoverable-opacity"
       onMouseDown={() => setTrackY(true)}
       onTouchStart={() => setTrackY(true)}
       onMouseUp={() => setTrackY(false)}

@@ -12,7 +12,7 @@ export default function CopyText({ text }: { text: string }) {
       }}
       className="cursor-pointer"
     >
-      {currentText}
+      <h3>{currentText}</h3>
     </p>
   );
 }
